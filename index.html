@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulinux Ofertas</title>
+    
+    <!-- Configurações para o PWA Funcionar no Android e PC -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#111111">
+
+    <!-- Suporte Supremo para iPhone (iOS) ficar igual a App Nativo -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Ulinux Ofertas">
+    <link rel="apple-touch-icon" href="icone.png">
+
+    <style>
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.2);
+        }
+        h1 { color: #ff0055; margin-bottom: 5px; }
+        p { color: #aaaaaa; font-size: 14px; margin-bottom: 25px; }
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            background-color: #222;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+        input[type="text"]:focus { border-color: #ff0055; }
+        select {
+            width: 96%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            background-color: #222;
+            color: #fff;
+            font-size: 16px;
+        }
+        button {
+            width: 96%;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-magalu { background-color: #0086ff; color: white; }
+        .btn-amazon { background-color: #ff9900; color: black; }
+        button:hover { opacity: 0.9; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ulinux Ofertas 🎮</h1>
+        <p>Busque cupons e os melhores achados gamer!</p>
+        
+        <form id="formBusca">
+            <input type="text" id="inputBuscaGamer" placeholder="O que você quer buscar?" required>
+            
+            <select id="selectFiltroGamer">
+                <option value="relevancia">Melhor Relevância</option>
+                <option value="menor_preco">Menor Preço Primeiro</option>
+            </select>
+            
+            <button type="button" id="btnMagalu" class="btn-magalu">Buscar na Magalu</button>
+            <button type="button" id="btnAmazon" class="btn-amazon">Buscar na Amazon</button>
+            <button type="submit" style="background-color: #ff0055; color: white;">Buscar em Ambas</button>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

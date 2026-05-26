@@ -5,6 +5,38 @@ if ('serviceWorker' in navigator) {
     .catch(err => console.error('Erro no PWA:', err));
 }
 
+// --- MOTOR DE INSTALAÇÃO DO PWA (NOVO!) ---
+let instaladorPWA;
+const btnInstalar = document.getElementById('btnInstalarGamer');
+
+// O navegador avisa que o app está pronto para ser instalado (Android/PC)
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // Segura o aviso padrão
+  instaladorPWA = e;   // Guarda o evento
+  if (btnInstalar) {
+    btnInstalar.style.display = 'block'; // Mostra o botão secreto de instalação
+  }
+});
+
+// Clique no botão força a janela de instalação do Android/Chrome a abrir
+if (btnInstalar) {
+  btnInstalar.addEventListener('click', async () => {
+    if (instaladorPWA) {
+      instaladorPWA.prompt(); // Abre a janelinha do sistema
+      const { outcome } = await instaladorPWA.userChoice;
+      if (outcome === 'accepted') {
+        btnInstalar.style.display = 'none'; // Esconde se o usuário instalou
+      }
+    }
+  });
+}
+
+// Oculta o botão se o app já estiver rodando instalado
+window.addEventListener('appinstalled', () => {
+  if (btnInstalar) btnInstalar.style.display = 'none';
+});
+// ------------------------------------------
+
 // Gerador de links com tags de afiliado
 function gerarUrlDestino(plataforma, termo, filtro) {
   if (plataforma === 'magalu') {
